@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us - Lipika Bakery{% endblock %}
+
+{% block content %}
+<section class="contact-section d-flex flex-wrap gap-4 mt-5">
+
+  <!-- Contact Form -->
+  <div class="contact-container flex-1 card p-4 shadow-sm">
+    <h2 class="section-title text-center mb-4">Get In Touch</h2>
+    <form method="POST" class="d-flex flex-column gap-3">
+      {% csrf_token %}
+      <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+      <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+      <textarea name="message" class="form-control" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn btn-success mt-2">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="contact-address flex-1 card p-4 shadow-sm">
+    <h3 class="mb-3">Contact Info</h3>
+    
+    <p><i class="fas fa-map-marker-alt me-2"></i>Ward No:- 04, Gayatri Mandir Road<br>Mangwar, Saharsa, Bihar</p>
+    <p><i class="fas fa-phone me-2"></i> +91 99390 XXXXX</p>
+    <p><i class="fas fa-envelope me-2"></i> info@lipikabakery.com</p>
+
+    <div class="contact__map mt-3" style="border-radius:0.5rem; overflow:hidden;">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.719493339615!2d86.79996241034132!3d25.746788309127982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ee2f8e8d12aa3b%3A0xbf676cd9efe980e3!2sLipika%20Bakery%20And%20Cake%20Udyog(Pizza%20House)!5e0!3m2!1sen!2sin!4v1725982636853!5m2!1sen!2sin" 
+        width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %}
+{% block title %}Contact Us - Lipika Bakery{% endblock %}
+{% block content %}
+<section class="contact-section d-flex gap-4 mt-5">
+  <div class="contact-container flex-1">
+    <h2 class="section-title">Get In Touch</h2>
+    <form method="POST" class="form card p-3 shadow-sm">
+      {% csrf_token %}
+      <input type="text" name="name" class="form-control mb-2" placeholder="Full Name" required>
+      <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+      <textarea name="message" class="form-control mb-2" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+
+  <div class="contact-address flex-1 card p-3 shadow-sm">
+    <h3>Contact Info</h3>
+    <p><i class="fas fa-map-marker-alt me-1"></i> 123 Sweet Street, Delhi</p>
+    <p><i class="fas fa-phone me-1"></i> +91 98765 43210</p>
+    <p><i class="fas fa-envelope me-1"></i> info@lipikabakery.com</p>
+    <div class="contact__map mt-2">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.719493339615!2d86.79996241034132!3d25.746788309127982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ee2f8e8d12aa3b%3A0xbf676cd9efe980e3!2sLipika%20Bakery%20And%20Cake%20Udyog(Pizza%20House)!5e0!3m2!1sen!2sin!4v1725982636853!5m2!1sen!2sin&output=embed" width="100%" height="200" style="border:0;"></iframe>
+    </div>
+  </div>
+</section>
+{% endblock %} {% endcomment %}

@@ -1,0 +1,24 @@
+[
+  {
+    "model": "service.product",
+    "pk": 1,
+    "fields": {
+      "name": "Vanilla Cake",
+      "description": "Delicious vanilla sponge cake",
+      "price": "800.00",
+      "category": "cake",
+      "available": true
+    }
+  },
+  {
+    "model": "service.product",
+    "pk": 2,
+    "fields": {
+      "name": "Chocolate Pastry",
+      "description": "Layers of chocolate and cream",
+      "price": "120.00",
+      "category": "pastry",
+      "available": true
+    }
+  }
+]

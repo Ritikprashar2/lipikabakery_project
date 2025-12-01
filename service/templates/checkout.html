@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - Lipika Bakery{% endblock %}
+
+{% block content %}
+<section class="checkout-section mt-5">
+  <h2 class="section-title text-center mb-3">Checkout</h2>
+  <div class="checkout-container d-flex gap-3 flex-wrap">
+
+    <!-- Shipping Form -->
+    <div class="checkout-form flex-1 card p-3 shadow-sm">
+      <h4>Shipping Details</h4>
+      <form method="post" class="d-flex flex-column gap-2">
+        {% csrf_token %}
+        <input type="text" name="full_name" value="{{ user.get_full_name }}" class="form-control" placeholder="Full Name" required>
+        <input type="email" name="email" value="{{ user.email }}" class="form-control" placeholder="Email" required>
+        <input type="text" name="phone" class="form-control" placeholder="Phone" required>
+        <textarea name="address" class="form-control" placeholder="Address" required></textarea>
+        <select name="payment_method" class="form-select">
+          <option value="cod">Cash on Delivery</option>
+          <option value="card">Card Payment</option>
+        </select>
+        <button type="submit" class="btn mt-2">Place Order</button>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary flex-1 card p-3 shadow-sm">
+      <h4>Order Summary</h4>
+      <ul class="order-list">
+        {% for item in cart_items %}
+        <li class="d-flex justify-content-between">
+          <span>{{ item.product.name }} x {{ item.quantity }}</span>
+          <span>₹ {{ item.product.price }} × {{ item.quantity }} = ₹ {{ item.subtotal }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <h5 class="text-end mt-2">Total: ₹ {{ cart_total }}</h5>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

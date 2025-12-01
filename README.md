@@ -1,0 +1,1 @@
+# LipikaBakery - Django demo app\n\nFollow instructions in the project to run locally.
